@@ -19,6 +19,11 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->ninePushButton, SIGNAL(released()), this, SLOT(digit_pressed()));
     connect(ui->plusMinusPushButton, SIGNAL(released()), this, SLOT(unary_operation_pressed()));
     connect(ui->percentPushButton, SIGNAL(released()),this, SLOT(unary_operation_pressed()));
+    connect(ui->addPushButton, SIGNAL(released()),this,SLOT(binary_operation_pressed()));
+    connect(ui->extractPushButton, SIGNAL(released()),this,SLOT(binary_operation_pressed()));
+    connect(ui->multiplyPushButton, SIGNAL(released()),this,SLOT(binary_operation_pressed()));
+    connect(ui->dividePushButton, SIGNAL(released()),this,SLOT(binary_operation_pressed()));
+
 }
 
 MainWindow::~MainWindow()
@@ -73,18 +78,50 @@ void MainWindow::unary_operation_pressed()
 void MainWindow::on_clearPushButton_released()
 {
     // ui->textLabel->setText("0");
+    result = 0;
     ui->textLabel->clear();
     ui->textLabel->setText("0");
+
 }
 
 
 void MainWindow::on_equalPushButton_released()
 {
+    secondValue = ui->textLabel->text().toDouble();
+    QString newLabel;
+    if (binaryOperator->text() == "+")
+    {
+        result = firstValue + secondValue;
+    }
+    else if (binaryOperator->text() == "-")
+    {
+        result = firstValue - secondValue;
+    }
+    else if (binaryOperator->text() == "X")
+    {
+        result = firstValue * secondValue;
+    }
+    else if (binaryOperator->text() == "/")
+    {
+        result = firstValue / secondValue;
+    }
+    newLabel = QString::number(result, 'g', 15);
+    ui->textLabel->setText(newLabel);
+    firstValue = result;
 
 }
 
 void MainWindow::binary_operation_pressed()
 {
-    QPushButton* button = (QPushButton*)sender();
+    firstValue = ui->textLabel->text().toDouble();
+    binaryOperator = qobject_cast<QPushButton*>(sender());
+    ui->textLabel->clear();
+
+}
+
+
+void MainWindow::on_addPushButton_released()
+{
+
 }
 

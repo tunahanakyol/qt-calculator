@@ -2,7 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-
+#include <QPushButton>
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -19,6 +19,11 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    double firstValue;
+    double secondValue;
+    double result;
+    QPushButton* binaryOperator;
+
 
 private slots:
     void digit_pressed();
@@ -28,10 +33,6 @@ private slots:
     void on_clearPushButton_released();
     void on_equalPushButton_released();
     void binary_operation_pressed();
+    void on_addPushButton_released();
 };
-
-inline void MainWindow::binary_operation_pressed()
-{
-
-}
 #endif // MAINWINDOW_H
